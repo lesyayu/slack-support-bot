@@ -1,0 +1,19 @@
+# Secrets
+.env
+*.key
+credentials.json
+
+# IDE
+.idea/
+.vscode/
+*.iml
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Internal
+CLAUDE.md
+session-state.md
+*_with_creds.json

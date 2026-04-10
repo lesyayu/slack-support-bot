@@ -1,0 +1,31 @@
+{
+  "description": "Example test dataset for RAG pipeline evaluation",
+  "categories": [
+    {
+      "name": "Technical",
+      "count": 8,
+      "focus": "Setup, integration, configuration questions"
+    },
+    {
+      "name": "Bug",
+      "count": 6,
+      "focus": "Known issues, workarounds, error scenarios"
+    },
+    {
+      "name": "Feature",
+      "count": 6,
+      "focus": "Capability checks, feature requests"
+    }
+  ],
+  "scoring": {
+    "HIGH": "At least one doc with score >= 0.50 and non-empty content",
+    "MEDIUM": "Documents found but below score threshold",
+    "LOW": "No relevant documents found"
+  },
+  "thresholds": {
+    "min_chunk_score": 0.40,
+    "min_doc_score": 0.55,
+    "max_docs": 7,
+    "max_chunks_per_page": 2
+  }
+}

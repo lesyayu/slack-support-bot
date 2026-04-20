@@ -1,19 +1,7 @@
-/**
- * n8n Code Node: Merge and rank results from three search sources.
- *
- * Inputs:
- *   - Meilisearch Docs (keyword search)
- *   - Qdrant Issues Search (vector similarity on GitHub issues)
- *   - Qdrant Docs Search (vector similarity on documentation chunks)
- *
- * Output: { docs: [...], issues: [...] }
- */
-
 const meiliRaw = $('Meilisearch Docs').first().json;
 const issuesRaw = $('Qdrant Issues Search').first().json;
 const qdrantDocsRaw = $('Qdrant Docs Search').first().json;
 
-// --- Qdrant Docs Chunks (vector search) ---
 const MIN_CHUNK_SCORE = 0.40;
 const seenPageUrls = new Map();
 const chunkDocs = (qdrantDocsRaw.result || [])
@@ -35,7 +23,6 @@ const chunkDocs = (qdrantDocsRaw.result || [])
     source: 'qdrant_chunks'
   }));
 
-// --- Meilisearch Docs (keyword search, deduplicated) ---
 const MIN_DOC_SCORE = 0.55;
 const seenUrls = new Set(chunkDocs.map(d => d.url));
 const meiliDocs = (meiliRaw.hits || [])
@@ -53,7 +40,6 @@ const meiliDocs = (meiliRaw.hits || [])
 
 const docs = [...chunkDocs, ...meiliDocs].slice(0, 7);
 
-// --- Qdrant Issues (vector search, deduplicated) ---
 const seenIssues = new Set();
 const issues = (issuesRaw.result || []).filter(r => {
   const key = (r.payload.repo || '') + '#' + (r.payload.number || 0);
@@ -67,7 +53,7 @@ const issues = (issuesRaw.result || []).filter(r => {
   number: r.payload.number || 0,
   state: r.payload.state || '',
   labels: (r.payload.labels || []).join(', '),
-  url: r.payload.url || ''
+  url: 'https://github.com/testomatio/' + (r.payload.repo || 'app') + '/issues/' + (r.payload.number || 0)
 }));
 
 return [{ json: { docs, issues } }];

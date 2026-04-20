@@ -1,31 +1,167 @@
 {
-  "description": "Example test dataset for RAG pipeline evaluation",
-  "categories": [
+  "version": "1.0",
+  "created": "2026-03-25",
+  "description": "RAG Quality Test Dataset for Testomat.io Support Bot",
+  "tests": [
     {
-      "name": "Technical",
-      "count": 8,
-      "focus": "Setup, integration, configuration questions"
+      "id": 1,
+      "category": "feature",
+      "question": "How do I create a test case in Testomat.io?",
+      "expectedDocTopics": ["Test Case Creation and Editing"],
+      "expectedKeywords": ["create", "test case", "editor"],
+      "shouldEscalate": false
     },
     {
-      "name": "Bug",
-      "count": 6,
-      "focus": "Known issues, workarounds, error scenarios"
+      "id": 2,
+      "category": "integration",
+      "question": "How to integrate Testomat.io with Jira?",
+      "expectedDocTopics": ["Jira"],
+      "expectedKeywords": ["Jira", "integration", "connect"],
+      "shouldEscalate": false
     },
     {
-      "name": "Feature",
-      "count": 6,
-      "focus": "Capability checks, feature requests"
+      "id": 3,
+      "category": "reporting",
+      "question": "How to set up Playwright test reporting?",
+      "expectedDocTopics": ["Reporter", "Playwright"],
+      "expectedKeywords": ["Playwright", "reporter", "npm"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 4,
+      "category": "integration",
+      "question": "Can I connect Testomat.io with GitHub Actions for CI/CD?",
+      "expectedDocTopics": ["GitHub Actions"],
+      "expectedKeywords": ["GitHub Actions", "CI", "pipeline"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 5,
+      "category": "management",
+      "question": "How to add users to my project and set permissions?",
+      "expectedDocTopics": ["Users Roles & Access"],
+      "expectedKeywords": ["user", "role", "permission", "add"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 6,
+      "category": "feature",
+      "question": "How do I run manual tests in Testomat.io?",
+      "expectedDocTopics": ["Manual", "Runs"],
+      "expectedKeywords": ["manual", "run", "test"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 7,
+      "category": "import",
+      "question": "How to import tests from TestRail to Testomat.io?",
+      "expectedDocTopics": ["TestRail", "Import"],
+      "expectedKeywords": ["TestRail", "import", "migrate"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 8,
+      "category": "feature",
+      "question": "What is TQL and how to use it for filtering tests?",
+      "expectedDocTopics": ["Query Language", "TQL"],
+      "expectedKeywords": ["TQL", "query", "filter"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 9,
+      "category": "integration",
+      "question": "How to set up SSO with Azure AD for Testomat.io?",
+      "expectedDocTopics": ["SSO", "Azure"],
+      "expectedKeywords": ["SSO", "Azure", "SAML"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 10,
+      "category": "reporting",
+      "question": "How to configure the Jest reporter for Testomat.io?",
+      "expectedDocTopics": ["Reporter", "Jest", "NodeJS"],
+      "expectedKeywords": ["Jest", "reporter", "configure"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 11,
+      "category": "feature",
+      "question": "How do branches work in Testomat.io?",
+      "expectedDocTopics": ["Branches"],
+      "expectedKeywords": ["branch", "merge"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 12,
+      "category": "ai",
+      "question": "Does Testomat.io have AI features for test generation?",
+      "expectedDocTopics": ["AI-Powered Features"],
+      "expectedKeywords": ["AI", "generate"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 13,
+      "category": "escalate",
+      "question": "Can I self-host Testomat.io on my own servers?",
+      "expectedDocTopics": [],
+      "expectedKeywords": [],
+      "shouldEscalate": true
+    },
+    {
+      "id": 14,
+      "category": "escalate",
+      "question": "I'm getting a 500 error when I try to login",
+      "expectedDocTopics": [],
+      "expectedKeywords": [],
+      "shouldEscalate": true
+    },
+    {
+      "id": 15,
+      "category": "escalate",
+      "question": "What is your refund policy?",
+      "expectedDocTopics": [],
+      "expectedKeywords": [],
+      "shouldEscalate": true
+    },
+    {
+      "id": 16,
+      "category": "feature",
+      "question": "How to use environments in test runs?",
+      "expectedDocTopics": ["Environments"],
+      "expectedKeywords": ["environment", "run"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 17,
+      "category": "integration",
+      "question": "How to get Slack notifications from Testomat.io?",
+      "expectedDocTopics": ["Slack", "Notifications"],
+      "expectedKeywords": ["Slack", "notification"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 18,
+      "category": "reporting",
+      "question": "How to use the Testomat.io CLI to run tests?",
+      "expectedDocTopics": ["CLI"],
+      "expectedKeywords": ["CLI", "command", "npx"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 19,
+      "category": "legal",
+      "question": "Is Testomat.io GDPR compliant?",
+      "expectedDocTopics": ["GDPR", "Compliance"],
+      "expectedKeywords": ["GDPR", "data", "compliance"],
+      "shouldEscalate": false
+    },
+    {
+      "id": 20,
+      "category": "feature",
+      "question": "How to create and manage test plans?",
+      "expectedDocTopics": ["Test Plans"],
+      "expectedKeywords": ["plan", "test plan"],
+      "shouldEscalate": false
     }
-  ],
-  "scoring": {
-    "HIGH": "At least one doc with score >= 0.50 and non-empty content",
-    "MEDIUM": "Documents found but below score threshold",
-    "LOW": "No relevant documents found"
-  },
-  "thresholds": {
-    "min_chunk_score": 0.40,
-    "min_doc_score": 0.55,
-    "max_docs": 7,
-    "max_chunks_per_page": 2
-  }
+  ]
 }

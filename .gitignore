@@ -17,3 +17,11 @@ Thumbs.db
 CLAUDE.md
 session-state.md
 *_with_creds.json
+.claude/
+bot-id-fix.json
+fix-*.json
+fix-*.txt
+parse-code-final.json
+testomatio-workflow.json
+system-prompt.txt
+update-rag-workflow.py
